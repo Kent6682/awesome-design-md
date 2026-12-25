@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeVault 碼庫</title>
+<meta name="claude:search" content="A demo storefront homepage in Traditional Chinese for a fictional business software shop. Visitors pick from six apps, set the number of seats and see one combined monthly or yearly bill, then copy the quote. Deep navy hero with colourful sticky notes, pastel product cards, a renewal timeline and an FAQ. Also a software landing page or pricing configurator sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;
+ --purple:#5645d4;--purple-press:#4534b3;--navy:#0a1530;--navy-mid:#1a2a52;
+ --ink:#1a1a1a;--char:#37352f;--slate:#5d5b54;--line:#e5e3df;--line-strong:#c8c4be;--surface:#f6f5f4;
+ --peach:#ffe8d4;--rose:#fde0ec;--mint:#d9f3e1;--lav:#e6e0f5;--sky:#dcecfa;--yel:#fef7d6;--yel-b:#f9e79f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Inter,"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{font-weight:600;color:inherit}
+h1 span,h2 span,.app h3 span{display:inline-block}
+p{text-wrap:pretty}.pitch p{text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.18;letter-spacing:-.5px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0075de;outline-offset:2px}
+svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.w{max-width:1280px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid transparent;border-radius:8px;font-weight:500;font-size:15px;line-height:1.3;cursor:pointer;transition:background .16s,border-color .16s}
+.go{background:var(--purple);color:#fff}.go:hover,.go:active{background:var(--purple-press)}
+.go:disabled{background:var(--line);color:#6f6d67;cursor:not-allowed}
+.out{border-color:#a4a097;color:#fff}.out:hover{border-color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;white-space:nowrap}
+.links{display:flex;gap:26px;font-size:15px;color:var(--char)}
+.links a{padding-block:10px}.links a:hover{color:#000;text-decoration:underline;text-underline-offset:5px}
+nav .btn{margin-left:auto}
+
+/* hero */
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding-bottom:56px}
+header::after{content:"";position:absolute;inset:auto 0 0;height:206px;background:#fff}
+header .w{position:relative;z-index:2}
+.pitch{text-align:center;padding-top:clamp(48px,6.4vw,88px)}
+h1{font-size:clamp(42px,7vw,80px);line-height:1.08;letter-spacing:-2px}
+.pitch p{margin:20px auto 0;max-width:33em;font-size:18px;color:#cfd5e6}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.wire{position:absolute;inset:0 0 auto;width:100%;height:540px;z-index:1;fill:none;stroke:#3a4a78;stroke-width:1.5}
+.note{position:absolute;z-index:1;width:var(--s,92px);height:var(--s,92px);border-radius:4px 4px 18px 4px;display:grid;place-items:center;color:var(--char);font-size:24px;transform:rotate(var(--r));background:var(--c);box-shadow:0 14px 24px -10px #0008}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;background:#0000001f;border-radius:14px 0 18px 0}
+@media(prefers-reduced-motion:no-preference){.note{animation:bob 7s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes bob{to{transform:translateY(-12px) rotate(calc(var(--r) + 3deg))}}}
+@media(max-width:1020px){header>.note,.wire{display:none}}
+
+/* builder */
+.board{margin-top:clamp(36px,4.6vw,60px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 48px -8px #0f0f0f33;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);overflow:hidden}
+.pick{padding:clamp(18px,2.4vw,32px)}
+.bill{background:var(--surface);border-left:1px solid var(--line);padding:clamp(18px,2.4vw,32px);display:flex;flex-direction:column}
+.board h2{font-size:22px;letter-spacing:0;line-height:1.3}
+.pick>p{color:var(--slate);font-size:15px;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.tile{position:relative;text-align:left;border:2px solid transparent;border-radius:12px;padding:14px;min-height:138px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;transition:background .16s,border-color .16s}
+.tile:hover{border-color:var(--line-strong)}
+.tile[aria-pressed=true]{background:var(--c);border-color:var(--char)}
+.tile b{font-weight:600;line-height:1.3;margin-top:auto;padding-top:12px}
+.tile small{font-size:13px;color:var(--slate)}
+.tile i{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:6px;border:1.5px solid #a4a097;background:#fff;display:grid;place-items:center;font-size:10px;color:transparent}
+.tile[aria-pressed=true] i{background:var(--char);border-color:var(--char);color:#fff}
+.set{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.seat{flex:1 1 260px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px}
+.seat output{font-weight:600;font-variant-numeric:tabular-nums;min-width:4em;text-align:right}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--char);cursor:pointer}
+.pay{display:flex;border:1px solid var(--line-strong);border-radius:8px;padding:3px;margin:0}
+.pay label{position:relative;cursor:pointer}
+.pay input{position:absolute;opacity:0;inset:0;margin:0}
+.pay span{display:block;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;line-height:1.4}
+.pay input:checked+span{background:#000;color:#fff}
+.pay input:focus-visible+span{outline:3px solid #0075de;outline-offset:2px}
+.rows{list-style:none;padding:0;margin-top:14px;flex:1}
+.rows li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding-block:7px;font-size:15px;font-variant-numeric:tabular-nums}
+.rows li::before{content:"";width:14px;height:14px;border-radius:2px 2px 5px 2px;background:var(--c);box-shadow:inset 0 0 0 1px #0002}
+.rows .cut{color:#137a2a;font-weight:500}.rows .cut::before{background:#137a2a}
+.rows .none{display:block;color:var(--slate)}.rows .none::before{display:none}
+.sum{border-top:1px solid var(--line-strong);padding-top:14px;margin-top:10px}
+.sum strong{display:block;font-size:clamp(32px,3.6vw,44px);font-weight:600;letter-spacing:-1px;line-height:1.15;font-variant-numeric:tabular-nums}
+.sum p{font-size:14px;color:var(--slate)}
+.tip{background:var(--yel-b);border-radius:8px;padding:9px 13px;font-size:14px;margin-top:14px;color:var(--char)}
+.bill .btn{width:100%;margin-top:14px}
+
+/* apps */
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.lead p{font-size:18px;color:var(--slate);max-width:32em}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.app{grid-column:span 2;background:var(--c);color:var(--char);border-radius:12px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:22px}
+.app.big{grid-column:span 4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:32px}
+.app.half{grid-column:span 3}
+.app h3{font-size:clamp(22px,2.2vw,28px);line-height:1.3;color:var(--ink)}
+.app p{margin-top:8px}
+.app .by{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0 0 10px}
+.app .by svg{font-size:14px}
+.shot{background:#fff;border-radius:10px;padding:16px;font-size:14px;line-height:1.45;min-height:204px;display:flex;flex-direction:column;box-shadow:0 4px 12px #0f0f0f14;color:var(--ink);margin-top:auto}
+.big .shot{margin:0;min-height:268px}
+.shot>b{font-weight:600;margin-bottom:12px}
+.bars{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--slate)}
+.bars u{display:block;border-radius:5px 5px 0 0;background:#ffc79a;margin-bottom:6px}
+.bars .hi u{background:#dd5b00}.bars .hi{color:var(--ink);font-weight:600}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #ede9e4}
+.tag{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ok{background:var(--mint);color:#0f6b24}.stop{background:#e03131;color:#fff}
+.kan{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px}
+.kan div{background:var(--surface);border-radius:8px;padding:8px}
+.kan u{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 7px;margin-top:7px;overflow-wrap:anywhere}
+.kan .won{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.inv{flex:1;display:grid;grid-template-columns:minmax(0,.85fr) 26px minmax(0,1fr);gap:10px;align-items:center}
+.paper{background:#fffdf2;border:1px solid #e7dfb4;border-radius:3px;padding:14px 12px;transform:rotate(-2deg)}
+.paper mark{background:#d6b6f6;border-radius:3px;padding:0 4px;color:inherit}
+.paper p,.led p{margin:0 0 6px;font-size:14px}
+.led div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #ede9e4;padding-block:7px}
+.cv{flex:1;position:relative;background:var(--surface);border-radius:8px;overflow:hidden;min-height:190px}
+.cv svg{width:100%;height:100%;position:absolute;inset:0}
+.say{position:absolute;right:5%;bottom:10%;background:#fff;border-radius:12px 12px 12px 2px;padding:8px 12px;box-shadow:0 4px 12px #0f0f0f29;font-size:14px}
+.flow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0}
+
+/* renewals */
+.renew{background:var(--yel-b);color:var(--char)}
+.renew h2{color:var(--ink)}
+.yr{display:grid;gap:14px}
+.yr h3{font-size:18px}
+.yr h3 span{font-weight:400;color:#5b4a12}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.8vw,10px)}
+.mon div{height:clamp(56px,9vw,112px);border-radius:8px;background:#fff8;display:grid;place-items:center;position:relative}
+.mon .on{background:var(--c);border-radius:4px 4px 14px 4px;box-shadow:0 4px 12px #0f0f0f1f;font-size:clamp(13px,1.8vw,22px)}
+.mon .one{background:var(--navy);color:#fff}
+.mon small{font-size:13px;text-align:center;color:#5b4a12}
+.yr+.yr{margin-top:36px}
+
+/* steps */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,52px)}
+.steps li{border-top:3px solid var(--char);padding:22px 32px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-13px;left:0;width:23px;height:23px;background:var(--c);border:3px solid var(--char);border-radius:3px 3px 8px 3px}
+.steps strong{font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-1px;line-height:1.2}
+.steps h3{font-size:20px;margin-top:4px}
+.steps p{color:var(--slate);margin-top:6px;max-width:24em}
+
+/* faq */
+.faq{background:var(--surface)}
+.faq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 64px;align-items:start}
+details{background:#fff;border-radius:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:18px;line-height:1.45;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--char);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none;transition:transform .16s}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details p{padding:0 22px 20px;color:var(--slate);max-width:44em}
+
+/* close */
+.end{background:var(--navy);color:#fff;text-align:center}
+.shelf{display:flex;justify-content:center;gap:clamp(6px,1vw,14px);margin-bottom:36px}
+.shelf .note{position:relative;animation:none;transform:none;--s:clamp(46px,8vw,92px);font-size:clamp(15px,2vw,24px)}
+.end p{color:#cfd5e6;font-size:18px;margin:16px auto 0;max-width:30em}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:14px;color:var(--slate)}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+
+@media(max-width:1020px){
+ .app,.app.half{grid-column:span 3}.app.big{grid-column:span 6}
+ .board{grid-template-columns:1fr}.bill{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:760px){
+ .links{display:none}
+ .lead,.faq .w{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr;gap:28px}.steps li{padding-right:0}
+}
+@media(max-width:620px){
+ .app,.app.half,.app.big{grid-column:span 6}.app.big{grid-template-columns:1fr;gap:22px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pay{width:100%}.pay label{flex:1;text-align:center}
+ .seat{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="nimbus" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></symbol>
+<symbol id="sentinel" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="flowbase" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/></symbol>
+<symbol id="pixelforge" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></symbol>
+<symbol id="ledgerly" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></symbol>
+<symbol id="deployr" viewBox="0 0 24 24"><path d="M12 15c5-3 7-7 7-12-5 0-9 2-12 7l-4 1 3 3 4 4 3 3 1-4zM6 18l-3 3"/><circle cx="14" cy="8.500" r="1.500"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.500l5 5L19 7" stroke-width="3"/></symbol>
+</defs></svg>
+
+<nav aria-label="主選單"><div class="w">
+ <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><path d="M12 9l-5 6 5 6M18 9l5 6-5 6" fill="none" stroke="#1a1a1a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>CodeVault 碼庫</a>
+ <div class="links"><a href="#apps">軟體</a><a href="#renew">統一續約</a><a href="#start">導入流程</a><a href="#faq">常見問題</a></div>
+ <a class="btn go" href="#build">試算價格</a>
+</div></nav>
+
+<header id="top">
+ <svg class="wire" viewBox="0 0 1400 540" preserveAspectRatio="none" aria-hidden="true"><path d="M80 110C180 220 40 300 170 380S300 470 400 540M1320 90C1200 180 1360 280 1230 360S1100 470 1000 540M170 200C300 120 330 60 420 0M1230 210C1100 130 1080 60 990 0"/></svg>
+ <div class="note" style="left:4%;top:76px;--c:var(--peach);--r:-9deg;--d:0s"><svg class="i"><use href="#nimbus"/></svg></div>
+ <div class="note" style="left:12.500%;top:214px;--c:#d6b6f6;--r:7deg;--d:-2s;--s:80px"><svg class="i"><use href="#ledgerly"/></svg></div>
+ <div class="note" style="left:3%;top:344px;--c:#aee5c0;--r:-5deg;--d:-4s"><svg class="i"><use href="#flowbase"/></svg></div>
+ <div class="note" style="right:4%;top:84px;--c:#ffa9d9;--r:8deg;--d:-3s"><svg class="i"><use href="#pixelforge"/></svg></div>
+ <div class="note" style="right:12.500%;top:224px;--c:#f5d75e;--r:-8deg;--d:-1s;--s:80px"><svg class="i"><use href="#deployr"/></svg></div>
+ <div class="note" style="right:3%;top:350px;--c:#a9d3f7;--r:6deg;--d:-5s"><svg class="i"><use href="#sentinel"/></svg></div>
+ <div class="w">
+  <div class="pitch">
+   <h1><span>六套軟體，</span><span>一張帳單。</span></h1>
+   <p>報表、資安、業務、設計、會計、部署，公司每天要用的工具在這裡一次買齊。合約只簽一份，有問題也只找一個窗口。</p>
+   <div class="acts"><a class="btn go" href="#build">開始挑軟體</a><a class="btn out" href="#apps">看每套能做什麼</a></div>
+  </div>
+  <section class="board" id="build" aria-label="軟體組合試算">
+   <div class="pick">
+    <h2>挑出你們需要的</h2><p>點一下加入或移除，右邊的帳單會跟著變。</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="set">
+     <label class="seat" for="seats">使用人數<input type="range" id="seats" min="5" max="200" step="5" value="25"><output id="seatsOut" for="seats">25 人</output></label>
+     <div class="pay" role="radiogroup" aria-label="付款方式"><label><input type="radio" name="pay" id="payM" checked><span>月繳</span></label><label><input type="radio" name="pay" id="payY"><span>年繳，送 2 個月</span></label></div>
+    </div>
+   </div>
+   <div class="bill">
+    <h2>你的帳單</h2>
+    <ul class="rows" id="rows"></ul>
+    <div class="sum" aria-live="polite"><strong id="total"></strong><p id="per"></p></div>
+    <p class="tip" id="tip"></p>
+    <button class="btn go" id="copy" type="button">複製這份報價</button>
+   </div>
+  </section>
+ </div>
+</header>
+
+<main>
+<section class="sec" id="apps"><div class="w">
+ <div class="lead"><h2><span>每一套，</span><span>都解決一件煩人的事</span></h2><p>單買一套也可以。選三套以上，全部打 9 折；五套以上 85 折。</p></div>
+ <div class="apps">
+  <article class="app big" style="--c:var(--peach)"><div><p class="by"><svg class="i"><use href="#nimbus"/></svg>Nimbus 報表分析</p><h3>開會前不用再拼 Excel</h3><p>把門市、網站和庫存的數字接在一起，每天早上自動更新。想看哪一區、哪一週，用選的就好。</p></div>
+   <div class="shot"><b>各週營收（萬元）</b><div class="bars" id="bars"></div></div></article>
+  <article class="app" style="--c:var(--sky)"><div><p class="by"><svg class="i"><use href="#sentinel"/></svg>Sentinel 端點資安</p><h3><span>一台中毒，</span><span>不會拖垮全公司</span></h3><p>發現異常就先把那台電腦隔離，再通知你處理。</p></div>
+   <div class="shot"><b>裝置狀態</b><div class="ln">業務部 07<span class="tag ok">正常</span></div><div class="ln">會計部 03<span class="tag stop">已隔離</span></div><div class="ln">倉庫 12<span class="tag ok">正常</span></div></div></article>
+  <article class="app" style="--c:var(--mint)"><div><p class="by"><svg class="i"><use href="#flowbase"/></svg>Flowbase 客戶管理</p><h3><span>業務離職，</span><span>客戶資料留下來</span></h3><p>信件、通話和報價自動歸到同一位客戶底下。</p></div>
+   <div class="shot"><b>本月案件</b><div class="kan"><div>洽談<u>青田診所</u><u>和日食品</u></div><div>報價<u>大安書店</u></div><div>成交<u class="won">木村設計</u></div></div></div></article>
+  <article class="app big" style="--c:var(--lav)"><div><p class="by"><svg class="i"><use href="#ledgerly"/></svg>Ledgerly 會計記帳</p><h3>發票拍一張，分錄就填好</h3><p>自動辨識統編、日期和金額，會計只要確認後按送出。月底不必再對著一疊紙輸入。</p></div>
+   <div class="shot"><b>發票辨識</b><div class="inv"><div class="paper"><p>統一發票</p><p><mark>03 月 12 日</mark></p><p>辦公用品</p><p>合計 <mark>2,100</mark></p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><div class="led"><div><span>文具用品</span><b>2,000</b></div><div><span>進項稅額</span><b>100</b></div><div><span>現金</span><b>2,100</b></div></div></div></div></article>
+  <article class="app half" style="--c:var(--rose)"><div><p class="by"><svg class="i"><use href="#pixelforge"/></svg>Pixelforge 設計協作</p><h3>改稿意見直接留在圖上</h3><p>客戶打開連結就能圈出要改的地方，不用安裝，也不會再有「最終版_v7」。</p></div>
+   <div class="shot"><b>春季海報</b><div class="cv"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="70" y="16" width="190" height="158" rx="4" fill="#ffb8de"/><circle cx="205" cy="72" r="38" fill="#f5d75e"/><path d="M70 130c40-34 74-34 104-8s60 22 86-6v54a4 4 0 01-4 4H74a4 4 0 01-4-4z" fill="#2a9d99"/><path d="M70 150c46-22 96 10 190-10v30a4 4 0 01-4 4H74a4 4 0 01-4-4z" fill="#1f7774"/><rect x="163" y="30" width="84" height="84" fill="none" stroke="#0075de" stroke-width="2"/><g fill="#fff" stroke="#0075de" stroke-width="2"><rect x="159" y="26" width="8" height="8"/><rect x="243" y="26" width="8" height="8"/><rect x="159" y="110" width="8" height="8"/><rect x="243" y="110" width="8" height="8"/></g></svg><span class="say">太陽再大一點</span></div></div></article>
+  <article class="app half" style="--c:var(--yel)"><div><p class="by"><svg class="i"><use href="#deployr"/></svg>Deployr 自動部署</p><h3>星期五下午也敢上線</h3><p>每次更新先跑測試，再分批上線。出錯時自動退回上一版，工程師不必整晚守著。</p></div>
+   <div class="shot"><b>官網更新 #248</b><div class="flow"><div class="ln">自動測試<span class="tag ok">通過</span></div><div class="ln">先給 10% 訪客<span class="tag ok">完成</span></div><div class="ln">全面上線<span class="tag ok">完成</span></div></div></div></article>
+ </div>
+</div></section>
+
+<section class="sec renew" id="renew"><div class="w">
+ <div class="lead"><h2><span>一年續約六次，</span><span>還是一次就好？</span></h2><p>分開買，續約日會散落在整年裡，漏掉一個就可能停用，或被自動扣款。在這裡，六套都在同一天到期，30 天前會先提醒你。</p></div>
+ <div class="yr"><h3>各買各的 <span>六份合約，六個到期日</span></h3><div class="mon" id="many"></div></div>
+ <div class="yr"><h3>在 CodeVault 買 <span>一份合約，一個到期日</span></h3><div class="mon" id="single"></div></div>
+</div></section>
+
+<section class="sec" id="start"><div class="w">
+ <h2><span>一週內，</span><span>全公司就能開始用</span></h2>
+ <ol class="steps">
+  <li style="--c:#ffc79a"><strong>第 1 天</strong><h3>開通帳號</h3><p>給我們一份人員名單，帳號和權限由我們建好。</p></li>
+  <li style="--c:#aee5c0"><strong>第 3 天</strong><h3>搬進舊資料</h3><p>Excel、舊系統匯出檔都可以，搬完會請你核對一次。</p></li>
+  <li style="--c:#d6b6f6"><strong>第 7 天</strong><h3>帶著團隊上手</h3><p>每套軟體一場線上教學，錄影留給之後的新人看。</p></li>
+ </ol>
+</div></section>
+
+<section class="sec faq" id="faq"><div class="w">
+ <h2>買之前，<br>大家最常問</h2>
+ <div>
+  <details open><summary>可以先試用嗎？</summary><p>可以，每套都能試用 14 天，不用先填信用卡。試用期間建立的資料，付費後會直接保留。</p></details>
+  <details><summary>之後想加人或換軟體怎麼辦？</summary><p>隨時可以加人，費用按當月剩餘天數計算。想換軟體，在下一期帳單前調整就好。</p></details>
+  <details><summary>不滿意可以退費嗎？</summary><p>付費後 30 天內可以全額退費，資料也會先匯出給你。</p></details>
+  <details><summary>跟直接向原廠買有什麼不同？</summary><p>軟體和授權都一樣。差別在合約、發票、續約和技術支援都集中在我們這裡，而且多買幾套有折扣。</p></details>
+  <details><summary>有問題的時候找誰？</summary><p>六套軟體都找同一個支援團隊，週一到週五 9:00 到 18:00，用中文回覆。</p></details>
+ </div>
+</div></section>
+
+<section class="sec end"><div class="w">
+ <div class="shelf" id="shelf" aria-hidden="true"></div>
+ <h2><span>先挑一套，</span><span>試用 14 天</span></h2>
+ <p>花一分鐘算出你們公司的價格，再決定要不要往下談。</p>
+ <div class="acts"><a class="btn go" href="#build">開始挑軟體</a></div>
+</div></section>
+</main>
+<footer><div class="w"><span class="logo" style="font-size:16px;color:var(--ink)">CodeVault 碼庫</span><span>示範網站：品牌、軟體、公司名稱、價格與服務條件皆為虛構。</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),nt=n=>'NT$'+Math.round(n).toLocaleString('en-US'),ic=k=>`<svg class="i" aria-hidden="true"><use href="#${k}"/></svg>`;
+const apps=[
+ ['nimbus','Nimbus','報表分析',320,'#ffd3ae',3],['sentinel','Sentinel','端點資安',180,'#a9d3f7',7],['flowbase','Flowbase','客戶管理',290,'#aee5c0',2],
+ ['ledgerly','Ledgerly','會計記帳',260,'#d6b6f6',5],['pixelforge','Pixelforge','設計協作',350,'#ffb8de',9],['deployr','Deployr','自動部署',380,'#f5d75e',11]];
+let s={sel:['nimbus','flowbase','ledgerly'],seats:25,year:false},quote='',timer;
+
+$('tiles').innerHTML=apps.map(a=>`<button type="button" class="tile" id="t-${a[0]}" data-k="${a[0]}" style="--c:${a[4]}">${ic(a[0])}<i>${ic('tick')}</i><b>${a[1]}</b><small>${a[2]}<br>每人每月 ${nt(a[3])}</small></button>`).join('');
+$('shelf').innerHTML=apps.map(a=>`<div class="note" style="--c:${a[4]}">${ic(a[0])}</div>`).join('');
+const m=[...Array(12).keys()].map(i=>i+1),labels=m.map(i=>`<small>${i}月</small>`).join('');
+$('many').innerHTML=m.map(i=>{const a=apps.find(x=>x[5]===i);return a?`<div class="on" style="--c:${a[4]}" role="img" aria-label="${i} 月，${a[1]} 續約">${ic(a[0])}</div>`:'<div></div>'}).join('')+labels;
+$('single').innerHTML=m.map(i=>i===1?`<div class="on one" role="img" aria-label="1 月，六套一起續約">${ic('tick')}</div>`:'<div></div>').join('')+labels;
+$('bars').innerHTML=[42,48,45,57,63,78].map((v,i,a)=>`<div class="${i===a.length-1?'hi':''}">${v}<u style="height:${v/78*72}%"></u>第${i+1}週</div>`).join('');
+
+function draw(){
+ const on=apps.filter(a=>s.sel.includes(a[0])),n=on.length,base=on.reduce((t,a)=>t+a[3]*s.seats,0),rate=n>=5?.85:n>=3?.9:1,month=base*rate,total=s.year?month*10:month;
+ apps.forEach(a=>$('t-'+a[0]).setAttribute('aria-pressed',s.sel.includes(a[0])));
+ $('seats').value=s.seats;$('seatsOut').textContent=s.seats+' 人';$('payY').checked=s.year;$('payM').checked=!s.year;
+ $('rows').innerHTML=n?on.map(a=>`<li style="--c:${a[4]}"><span>${a[1]}</span><span>${nt(a[3]*s.seats)}</span></li>`).join('')+(rate<1?`<li class="cut"><span>${n>=5?'五套以上 85 折':'三套以上 9 折'}</span><span>−${nt(base-month)}</span></li>`:''):'<li class="none">還沒有選軟體，先挑一套看看。</li>';
+ $('total').textContent=nt(total);
+ $('per').textContent=n?(s.year?`每年，用 12 個月只付 10 個月`:`每月，平均每人 ${nt(month/s.seats)}`):'每月';
+ $('tip').textContent=n>=5?'已經是最優惠的折扣。':n>=3?`再加 ${5-n} 套，全部變成 85 折。`:`再加 ${3-n} 套，全部打 9 折。`;
+ $('copy').disabled=!n;
+ quote=`CodeVault 碼庫 報價\n${on.map(a=>`・${a[1]} ${a[2]}　每月 ${nt(a[3]*s.seats)}`).join('\n')}\n人數：${s.seats} 人${rate<1?`\n折扣：每月 −${nt(base-month)}`:''}\n${s.year?'年繳':'月繳'}總計：${nt(total)}`;
+}
+const save=()=>window.claude?.hot?.snapshot?.(()=>s);
+$('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const k=b.dataset.k;s.sel=s.sel.includes(k)?s.sel.filter(x=>x!==k):[...s.sel,k];draw();save()};
+$('seats').oninput=e=>{s.seats=+e.target.value;draw();save()};
+$('payM').onchange=$('payY').onchange=()=>{s.year=$('payY').checked;draw();save()};
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(quote)}catch{ok=false}$('copy').textContent=ok?'已複製，可以貼給同事':'無法複製，請手動選取帳單';clearTimeout(timer);timer=setTimeout(()=>$('copy').textContent='複製這份報價',2600)};
+const start=d=>{if(d&&Array.isArray(d.sel))s=d;draw()};
+draw();
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else if(window.claude?.hot?.data)start(window.claude.hot.data);
+}
+</script>
+</body>
+</html>

@@ -66,6 +66,15 @@ components:  { top-nav: { backgroundColor: "{colors.canvas}", height: 56px }, ..
 
 字體以 Inter + Noto Sans TC 替代專有字體，但字重與大標字距照原文件設定；行高為了中文閱讀略為放寬。
 
+## 範例：用 Notion 風格做的完整銷售首頁
+
+[`examples/software-store-notion.html`](examples/software-store-notion.html) — 直接用瀏覽器開啟。
+
+上面的對照頁是同一個版面換六種風格；這一頁則是只照 [`notion`](design-md/notion/DESIGN.md) 一份規範，從頭設計的首頁。
+首屏可以挑軟體、調整人數、切換月繳或年繳，帳單會即時計算。
+
+品牌、軟體、價格與服務條件皆為虛構。字體以 Inter + Noto Sans TC 替代 Notion Sans。
+
 ## 怎麼用
 
 **1. 複製一份到專案根目錄**
