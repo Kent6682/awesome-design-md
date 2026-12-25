@@ -42,7 +42,7 @@ components:  { top-nav: { backgroundColor: "{colors.canvas}", height: 56px }, ..
 | [`supabase`](design-md/supabase/DESIGN.md) | 淺色 | `#3ecf8e` 翡翠綠 | 開源 / 基礎建設產品。近乎單色的白底黑字，綠色是整頁唯一的色彩事件 |
 | [`apple`](design-md/apple/DESIGN.md) | 明暗交替 | `#0066cc` Action Blue | 消費性硬體 / 精品產品頁。滿版攝影、巨大留白、UI 全面退讓給產品 |
 
-挑選原則：三深三淺、涵蓋 開發者工具 / SaaS / 金融 / 內容 / 消費性產品，
+挑選原則：一深（Linear）、四淺、一個明暗交替（Apple），涵蓋 開發者工具 / SaaS / 金融 / 內容 / 消費性產品，
 且六份都是「規則寫得夠嚴」的版本 —— 約束越多，AI 產出的一致性越高。
 
 ## 範例：同一個頁面，六種設計語言
@@ -57,14 +57,14 @@ components:  { top-nav: { backgroundColor: "{colors.canvas}", height: 56px }, ..
 
 | 風格 | 同一個 CTA 按鈕 | 同一段大標 |
 | --- | --- | --- |
-| Linear | 8px 方角，紫色只在 hero 出現一次 | 字距 -0.035em，密到接近極限 |
-| Vercel | 100px 膠囊，純黑 | 字距 -0.045em，價格改用等寬字 |
+| Linear | 8px 方角，紫色只留給 logo、主 CTA、精選方案 | 字距 -0.0375em，密到接近極限 |
+| Vercel | 100px 膠囊，純黑 | 字距 -0.05em，價格改用等寬字 |
 | Stripe | 膠囊，靛紫 | **字重 300** — 調到 400 編輯感就塌了 |
 | Notion | 8px 方角，紫色 | 字重 600，配深藏青 hero 帶 |
 | Supabase | 6px 方角，翡翠綠底 **近黑字** | 字重上限 500 |
 | Apple | 膠囊，Action Blue | 全部置中，全站零陰影 |
 
-字體以 Inter + Noto Sans TC 替代專有字體，但字重、字距、行高照原文件設定。
+字體以 Inter + Noto Sans TC 替代專有字體，但字重與大標字距照原文件設定；行高為了中文閱讀略為放寬。
 
 ## 怎麼用
 

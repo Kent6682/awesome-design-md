@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CodeVault 設計對照</title>
+<meta name="claude:search" content="A comparison page in Traditional Chinese: one fictional software store landing page shown in six design languages (Linear, Vercel, Stripe, Notion, Supabase, Apple). Tabs or arrow keys switch the style, with notes on each one's rules. Also a DESIGN.md theme switcher or style gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap">
@@ -197,24 +198,24 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
   font-family:var(--f-display);font-weight:var(--w-display);
   letter-spacing:var(--tr-display);line-height:1.14;margin:0;text-wrap:pretty;line-break:strict;
 }
-.stage p{margin:0}
+:where(.stage) p{margin:0}
 
 /* --- 導覽列 --- */
 .nav{
   display:flex;align-items:center;gap:28px;
   padding:18px 0;border-bottom:1px solid var(--line);
 }
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--f-display);font-weight:var(--w-name,600);font-size:16px;letter-spacing:-.01em}
 .brand .mark{
   width:22px;height:22px;border-radius:5px;background:var(--accent);
-  display:grid;place-items:center;color:var(--on-accent);font-size:11px;font-weight:700;
+  display:grid;place-items:center;color:var(--on-accent);font-size:11px;font-weight:var(--w-name,600);
   font-family:var(--f-mono);
 }
 .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
 .nav ul a{color:var(--ink-2);text-decoration:none}
 .nav ul a:hover{color:var(--ink)}
 .nav-end{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:14px}
-.nav-end a{color:var(--ink-2);text-decoration:none}
+.nav-end a:not(.btn){color:var(--ink-2);text-decoration:none}
 @media (max-width:760px){.nav ul,.nav-end a:first-child{display:none}}
 
 /* --- 按鈕 --- */
@@ -262,7 +263,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 
 /* --- 區塊標頭 --- */
 .head{margin-bottom:40px}
-.head p{max-width:660px}
+.head p{max-width:720px}
 .head h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
 .head p{color:var(--ink-2);font-size:16.5px}
 
@@ -295,7 +296,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 .price{font-family:var(--f-display);font-size:19px;font-weight:var(--w-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
 .price small{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0;margin-left:3px}
 .rate{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:5px}
-.rate b{color:var(--ink-2);font-weight:600}
+.rate b{color:var(--ink-2);font-weight:var(--w-name,600)}
 
 /* --- 為什麼跟我們買 --- */
 .why{background:var(--band-2)}
@@ -315,7 +316,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
   padding:26px 24px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card);
 }
 .plan--feat{border-color:var(--accent);box-shadow:var(--shadow-lift)}
-.plan-name{font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.plan-name{font-family:var(--f-display);font-size:15px;font-weight:var(--w-name,600);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 .badge{
   font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
   padding:3px 8px;border-radius:var(--r-chip);background:var(--accent);color:var(--on-accent);
@@ -352,22 +353,23 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 .foot .legal{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* ============================================================
-   1) LINEAR — 近純黑畫布、四階表面、薰衣草只出現在 3 個地方
+   1) LINEAR — 近純黑畫布、四階表面、薰衣草只留給 logo、主 CTA、精選方案
    規則：不可淺色、不可 pill CTA、不可第二個彩色、不可漸層
    ============================================================ */
 .stage[data-style="linear"]{
   --canvas:#010102; --surface:#0f1011; --surface-2:#141516; --band-2:#0f1011;
   --ink:#f7f8f8; --ink-2:#d0d6e0; --ink-3:#8a8f98;
   --line:#23252a; --line-strong:#3e3e44;
-  --accent:#5e6ad2; --on-accent:#fff; --accent-2:#5e6ad2;
+  --accent:#5e6ad2; --on-accent:#fff; --accent-2:#8a8f98;
   --tile:#18191a; --tile-ink:#8a8f98;
   --r-card:12px; --r-btn:8px; --r-chip:6px;   /* 8px 方角 CTA — 絕不 pill */
-  --w-display:600; --tr-display:-.035em; --tr-body:-.003em;
+  --w-display:600; --tr-display:-.0375em; --tr-body:-.003em;
   --lh-body:1.62; --hero-pad:96px;
 }
 .stage[data-style="linear"] .btn--ghost{background:#141516;border-color:#34343a}
 .stage[data-style="linear"] .card:hover{background:#141516}
-.stage[data-style="linear"] .card .btn{background:#1f2023;color:#f7f8f8;border-color:#34343a}
+.stage[data-style="linear"] .nav .btn,
+.stage[data-style="linear"] .card .btn{background:#18191a;color:#f7f8f8;border-color:#34343a}
 .stage[data-style="linear"] .voice{--voice-bg:#0f1011}
 .stage[data-style="linear"] .close{--close-bg:#010102}
 .stage[data-style="linear"] .plan--feat{background:#141516}
@@ -378,14 +380,14 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
    ============================================================ */
 .stage[data-style="vercel"]{
   --canvas:#fff; --surface:#fff; --surface-2:#fafafa; --band-2:#fafafa;
-  --ink:#171717; --ink-2:#4d4d4d; --ink-3:#888;
+  --ink:#171717; --ink-2:#4d4d4d; --ink-3:#4d4d4d;
   --line:#ebebeb; --line-strong:#a1a1a1;
   --accent:#171717; --on-accent:#fff; --accent-2:#171717;
   --tile:#fafafa; --tile-ink:#171717;
   --r-card:12px; --r-btn:100px; --r-chip:6px;   /* pill 尺度統一 */
-  --w-display:600; --tr-display:-.045em; --tr-body:-.011em;
+  --w-display:600; --tr-display:-.05em; --tr-body:-.011em;
   --lh-body:1.6; --hero-pad:92px;
-  --shadow-card:0 1px 2px rgba(0,0,0,.04);
+  --shadow-card:0 1px 1px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.03),inset 0 0 0 1px rgba(0,0,0,.02);
   --shadow-lift:0 2px 4px rgba(0,0,0,.05),0 8px 16px rgba(0,0,0,.05),inset 0 0 0 1px rgba(0,0,0,.06);
 }
 .stage[data-style="vercel"] .hero{
@@ -400,7 +402,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .stage[data-style="vercel"] .tag,
-.stage[data-style="vercel"] .eyebrow{color:#666}
+.stage[data-style="vercel"] .eyebrow{color:#4d4d4d}
 .stage[data-style="vercel"] .price{font-family:var(--f-mono);font-weight:500;letter-spacing:-.02em}
 .stage[data-style="vercel"] .btn--ghost{border-color:#ebebeb;background:#fff}
 .stage[data-style="vercel"] .btn--ghost:hover{border-color:#171717}
@@ -413,13 +415,13 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
    ============================================================ */
 .stage[data-style="stripe"]{
   --canvas:#fff; --surface:#fff; --surface-2:#f6f9fc; --band-2:#f6f9fc;
-  --ink:#0d253d; --ink-2:#425466; --ink-3:#64748d;
+  --ink:#0d253d; --ink-2:#273951; --ink-3:#64748d;
   --line:#e3e8ee; --line-strong:#a8c3de;
-  --accent:#533afd; --on-accent:#fff; --accent-2:#533afd;
-  --tile:#f6f9fc; --tile-ink:#533afd;
+  --accent:#533afd; --on-accent:#fff; --accent-2:#64748d;
+  --tile:#f6f9fc; --tile-ink:#0d253d;
   --r-card:12px; --r-btn:9999px; --r-chip:6px;
-  --w-display:300; --w-btn:500;                 /* 300 是整個品牌的空氣感來源 */
-  --tr-display:-.022em; --tr-body:0;
+  --w-display:300; --w-name:400; --w-body:300; --w-btn:400;                 /* 300 是整個品牌的空氣感來源 */
+  --tr-display:-.025em; --tr-body:0;
   --lh-body:1.7; --hero-pad:108px;
   --shadow-card:0 2px 5px -1px rgba(50,50,93,.08),0 1px 3px -1px rgba(0,55,112,.06);
   --shadow-lift:0 13px 27px -5px rgba(50,50,93,.2),0 8px 16px -8px rgba(0,55,112,.24);
@@ -433,11 +435,10 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 .stage[data-style="stripe"] .hero h1{font-weight:300}
 .stage[data-style="stripe"] .price,
 .stage[data-style="stripe"] .plan-price,
-.stage[data-style="stripe"] .stat .n{font-weight:400;letter-spacing:-.02em}
+.stage[data-style="stripe"] .stat .n{font-weight:300;letter-spacing:-.02em}
 .stage[data-style="stripe"] .voice{--voice-bg:#1c1e54;--voice-ink:#fff}
 .stage[data-style="stripe"] .voice blockquote{font-weight:300}
 .stage[data-style="stripe"] .close{--close-bg:#f6f9fc}
-.stage[data-style="stripe"] .card-ico{color:#533afd;background:#f0f0ff}
 
 /* ============================================================
    4) NOTION — 深藏青 hero 帶 + 粉彩功能卡；方角按鈕、無重陰影
@@ -445,20 +446,20 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
    ============================================================ */
 .stage[data-style="notion"]{
   --canvas:#fff; --surface:#fff; --surface-2:#f6f5f4; --band-2:#f6f5f4;
-  --ink:#1a1a1a; --ink-2:#5d5b54; --ink-3:#787671;
+  --ink:#1a1a1a; --ink-2:#37352f; --ink-3:#787671;
   --line:#e5e3df; --line-strong:#c8c4be;
-  --accent:#5645d4; --on-accent:#fff; --accent-2:#5645d4;
+  --accent:#5645d4; --on-accent:#fff; --accent-2:#5d5b54;
   --tile:#e6e0f5; --tile-ink:#391c57;
   --r-card:16px; --r-btn:8px; --r-chip:8px;     /* 方正、不 pill */
-  --w-display:600; --tr-display:-.018em; --tr-body:0;
+  --w-display:600; --tr-display:-.025em; --tr-body:0;
   --lh-body:1.7; --hero-pad:92px;
 }
 .stage[data-style="notion"] .hero{background:#0a1530;color:#fff;position:relative}
 .stage[data-style="notion"] .hero h1{color:#fff}
-.stage[data-style="notion"] .hero .lead{color:#c8cddb}
+.stage[data-style="notion"] .hero .lead{color:#e5e3df}
 .stage[data-style="notion"] .hero .eyebrow{color:#f5d75e}
-.stage[data-style="notion"] .hero-trust{color:#8e9ab5}
-.stage[data-style="notion"] .hero .btn--ghost{color:#fff;border-color:#38456b}
+.stage[data-style="notion"] .hero-trust{color:#a4a097}
+.stage[data-style="notion"] .hero .btn--ghost{color:#fff;border-color:#a4a097}
 .stage[data-style="notion"] .dots{
   position:absolute;inset:0;pointer-events:none;
   background:
@@ -477,10 +478,10 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 .stage[data-style="notion"] .card:nth-child(6){background:#fef7d6}
 .stage[data-style="notion"] .card .card-foot{border-top-color:rgba(26,26,26,.12)}
 .stage[data-style="notion"] .card-ico{background:rgba(255,255,255,.7);color:#37352f}
-.stage[data-style="notion"] .card .desc,.stage[data-style="notion"] .card .tag{color:#5d5b54}
+.stage[data-style="notion"] .card :is(.tag,.rate,small){color:#5d5b54}
 .stage[data-style="notion"] .voice{--voice-bg:#f8f5e8}
-.stage[data-style="notion"] .close{--close-bg:#0a1530;--close-ink:#fff;--close-ink-2:#c8cddb}
-.stage[data-style="notion"] .close .btn--ghost{color:#fff;border-color:#38456b}
+.stage[data-style="notion"] .close{--close-bg:#0a1530;--close-ink:#fff;--close-ink-2:#e5e3df}
+.stage[data-style="notion"] .close .btn--ghost{color:#fff;border-color:#a4a097}
 
 /* ============================================================
    5) SUPABASE — 白畫布本身就是設計；翡翠綠上必須是近黑字
@@ -488,24 +489,25 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
    ============================================================ */
 .stage[data-style="supabase"]{
   --canvas:#fff; --surface:#fff; --surface-2:#fafafa; --band-2:#fafafa;
-  --ink:#171717; --ink-2:#707070; --ink-3:#9a9a9a;
+  --ink:#171717; --ink-2:#212121; --ink-3:#707070;
   --line:#dfdfdf; --line-strong:#c7c7c7;
   --accent:#3ecf8e; --on-accent:#171717;        /* 近黑字在綠底上 — 品牌簽名 */
   --accent-2:#24b47e;
   --tile:#fafafa; --tile-ink:#171717;
   --r-card:8px; --r-btn:6px; --r-chip:4px;
-  --w-display:500; --w-btn:500;                 /* 500 是上限 */
+  --w-display:500; --w-name:500; --w-btn:500;                 /* 500 是上限 */
   --tr-display:-.03em; --tr-body:0;
   --lh-body:1.65; --hero-pad:88px;
 }
 .stage[data-style="supabase"] .eyebrow,.stage[data-style="supabase"] .tag,
-.stage[data-style="supabase"] .num,.stage[data-style="supabase"] .foot h4{color:#707070}
+.stage[data-style="supabase"] .why-item .num,.stage[data-style="supabase"] .foot h4{color:#707070}
 .stage[data-style="supabase"] .btn--ghost{border-color:#dfdfdf}
+.stage[data-style="supabase"] .nav .btn{background:#1c1c1c;color:#fff}
+.stage[data-style="supabase"] .card .btn{background:#fff;color:#171717;border-color:#c7c7c7}
 .stage[data-style="supabase"] .card-ico{border:1px solid #ededed}
 .stage[data-style="supabase"] .voice{--voice-bg:#1c1c1c;--voice-ink:#fff}
 .stage[data-style="supabase"] .close{--close-bg:#1c1c1c;--close-ink:#fff;--close-ink-2:#b2b2b2}
-.stage[data-style="supabase"] .close .btn--ghost{color:#fff;border-color:#3a3a3a}
-.stage[data-style="supabase"] .why-item .num{color:#24b47e}
+.stage[data-style="supabase"] .close .btn--ghost{color:#fff;border-color:#707070}
 
 /* ============================================================
    6) APPLE — 明暗交替的滿版磚、置中、17px/1.47 內文、只有一個藍
@@ -513,9 +515,9 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
    ============================================================ */
 .stage[data-style="apple"]{
   --canvas:#fff; --surface:#fff; --surface-2:#f5f5f7; --band-2:#f5f5f7;
-  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b;
+  --ink:#1d1d1f; --ink-2:#333333; --ink-3:#7a7a7a;
   --line:#e0e0e0; --line-strong:#d2d2d7;
-  --accent:#0066cc; --on-accent:#fff; --accent-2:#0066cc;
+  --accent:#0066cc; --on-accent:#fff; --accent-2:#7a7a7a;
   --tile:#f5f5f7; --tile-ink:#1d1d1f;
   --r-card:18px; --r-btn:9999px; --r-chip:11px;
   --w-display:600; --w-btn:400;                 /* 400 — 500 在 Apple 的階梯裡刻意缺席 */
@@ -536,14 +538,16 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 .stage[data-style="apple"] .why{background:#000;color:#fff}
 .stage[data-style="apple"] .why h3{color:#fff}
 .stage[data-style="apple"] .why p{color:#cccccc}
-.stage[data-style="apple"] .why-item .num{color:#2997ff}
+.stage[data-style="apple"] .why-item .num{color:#cccccc}
+.stage[data-style="apple"] :is(.card .desc,.why-item p,.plan li,.close p:not(.fine)){font-size:17px;line-height:1.47}
+.stage[data-style="apple"] .card :is(.tag,.rate,small){color:#333333}
+.stage[data-style="apple"] :is(.card-ico,.foot h4){font-weight:400}
 .stage[data-style="apple"] .plan{border:0;background:#f5f5f7}
 .stage[data-style="apple"] .plan--feat{background:#fff;border:1px solid #d2d2d7}
 .stage[data-style="apple"] .voice{--voice-bg:#f5f5f7;text-align:center}
 .stage[data-style="apple"] .voice blockquote{margin-inline:auto}
 .stage[data-style="apple"] .close{--close-bg:#fff}
 .stage[data-style="apple"] .btn--ghost{border-color:#0066cc;color:#0066cc}
-.stage[data-style="apple"] .link{color:#0066cc;text-decoration:none;font-size:14px}
 
 /* 頁尾註記 */
 .colophon{padding:30px 0 64px;font-size:13px;color:var(--c-ink-3);line-height:1.7;max-width:74ch}
@@ -591,13 +595,13 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
           <span class="token"><i style="background:#010102"></i>canvas <b>#010102</b></span>
           <span class="token"><i style="background:#5e6ad2"></i>accent <b>#5e6ad2</b></span>
           <span class="token">CTA 圓角 <b>8px</b></span>
-          <span class="token">字距 <b>-0.035em</b></span>
+          <span class="token">字距 <b>-0.0375em</b></span>
         </div>
         <ul class="rules">
-          <li><b>薰衣草藍全頁只出現三處</b>：logo、hero 主 CTA、精選方案卡。產品卡的按鈕刻意降成中性灰 — 它一稀有就變成指令。</li>
+          <li><b>薰衣草藍只給三種東西</b>：logo、主 CTA、精選方案卡。導覽列和產品卡的按鈕刻意降成中性灰 — 它一稀有就變成指令。</li>
           <li><b>不用純黑</b> #000，用帶藍的 #010102，再往上疊四階表面（#0f1011 → #191a1b）做層級，完全不靠陰影。</li>
           <li><b>CTA 絕不做成膠囊形</b>。8px 方角是這個品牌的骨架，圓了就變成別人。</li>
-          <li>大標字距拉到 -0.035em，密到接近排版的極限 — 這是「工程精度」的視覺翻譯。</li>
+          <li>大標字距拉到 -0.0375em，密到接近排版的極限 — 這是「工程精度」的視覺翻譯。</li>
         </ul>
       </div>
       <div class="d-body" data-for="vercel" hidden style="--dossier-accent:#171717">
@@ -607,7 +611,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
           <span class="token"><i style="background:#fff;box-shadow:inset 0 0 0 1px #ccc"></i>canvas <b>#ffffff</b></span>
           <span class="token"><i style="background:#171717"></i>ink <b>#171717</b></span>
           <span class="token">CTA 圓角 <b>100px</b></span>
-          <span class="token">字距 <b>-0.045em</b></span>
+          <span class="token">字距 <b>-0.05em</b></span>
         </div>
         <ul class="rules">
           <li><b>漸層只准出現在 hero 尺度</b>：四對品牌漸層在標題後方化成一片薄霧，縮到 icon 大小就違規。</li>
@@ -620,7 +624,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
         <h2>Stripe — 金融編輯感</h2>
         <p class="stance">賣的是信任。大標用 300 字重撐開空氣，數字全部對齊，像一份印刷精美的財報。</p>
         <div class="tokens">
-          <span class="token"><i style="background:#f6f9fc;box-shadow:inset 0 0 0 1px #e3e8ee"></i>canvas <b>#f6f9fc</b></span>
+          <span class="token"><i style="background:#f6f9fc;box-shadow:inset 0 0 0 1px #e3e8ee"></i>區塊底色 <b>#f6f9fc</b></span>
           <span class="token"><i style="background:#533afd"></i>accent <b>#533afd</b></span>
           <span class="token">大標字重 <b>300</b></span>
           <span class="token">CTA <b>pill</b></span>
@@ -644,13 +648,13 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
         <ul class="rules">
           <li><b>每張產品卡一個色</b>（peach / sky / mint / rose / lavender / yellow）— 直接呼應產品裡彩色的資料庫屬性。</li>
           <li>深藏青 hero 帶上撒品牌色圓點，是 Notion 官網最好認的一招。</li>
-          <li><b>紫色不可當底色、不可當內文色</b>，只能是 CTA。內文用暖炭黑 #37352f 而非純黑。</li>
+          <li><b>紫色不可當大面積底色、不可當內文色</b>，只留給主 CTA 與精選方案。內文用暖炭黑 #37352f 而非純黑。</li>
           <li>按鈕維持方正 8px — Notion 的幾何是「理性的方」，做成膠囊就變成別的品牌。</li>
         </ul>
       </div>
       <div class="d-body" data-for="supabase" hidden style="--dossier-accent:#3ecf8e">
         <h2>Supabase — 工程極簡</h2>
-        <p class="stance">近乎單色的白底黑字，翡翠綠是整頁唯一一次色彩事件。留白就是設計本身。</p>
+        <p class="stance">近乎單色的白底黑字，翡翠綠是整頁唯一的彩色。留白就是設計本身。</p>
         <div class="tokens">
           <span class="token"><i style="background:#fff;box-shadow:inset 0 0 0 1px #ccc"></i>canvas <b>#ffffff</b></span>
           <span class="token"><i style="background:#3ecf8e"></i>accent <b>#3ecf8e</b></span>
@@ -658,7 +662,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
           <span class="token">圓角 <b>6px</b></span>
         </div>
         <ul class="rules">
-          <li><b>綠色按鈕上必須是近黑字，不是白字</b>。這條看起來像小事，卻是整個品牌最好認的細節。</li>
+          <li><b>綠色按鈕上必須是近黑字，不是白字</b>。綠色按鈕也要稀有，所以導覽列和產品卡改用中性按鈕。</li>
           <li><b>hero 不加任何漸層</b> — 官方規則寫得很直接：「白色畫布就是設計」。</li>
           <li>字重上限 500。這套設計的力量來自留白與對比，不來自粗體。</li>
           <li>按鈕 6px 方角，不做膠囊；紫、黃、粉只能出現在圖表與整合 logo 裡，不能升格成系統色。</li>
@@ -668,7 +672,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
         <h2>Apple — 精品展廳</h2>
         <p class="stance">把銷售頁當美術館走。全部置中、明暗磚交替、UI 全面退讓，只留一個藍色代表「可以點」。</p>
         <div class="tokens">
-          <span class="token"><i style="background:#f5f5f7;box-shadow:inset 0 0 0 1px #d2d2d7"></i>canvas <b>#f5f5f7</b></span>
+          <span class="token"><i style="background:#f5f5f7;box-shadow:inset 0 0 0 1px #d2d2d7"></i>區塊底色 <b>#f5f5f7</b></span>
           <span class="token"><i style="background:#0066cc"></i>Action Blue <b>#0066cc</b></span>
           <span class="token">內文 <b>17px / 1.47</b></span>
           <span class="token">陰影 <b>0</b></span>
@@ -918,7 +922,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--c-panel);border:1p
 <section class="wrap">
   <p class="colophon">
     六個版本的 token 取自 <a href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a> 的 <code>DESIGN.md</code>，包含每份文件裡的 <code>Do's and Don'ts</code> 硬規則。
-    專有字體（Linear Display、Geist、Söhne、SF Pro、Circular）此處以 Inter 與 Noto Sans TC 替代，字重、字距、行高則照原文件設定 — 這也是各份 <code>DESIGN.md</code> 的 <code>Note on Font Substitutes</code> 建議的做法。
+    專有字體（Linear Display、Geist、Söhne、SF Pro、Circular）此處以 Inter 與 Noto Sans TC 替代，字重與大標字距照原文件設定；行高為了中文閱讀略為放寬（Apple 內文維持原本的 1.47）。
   </p>
 </section>
 
